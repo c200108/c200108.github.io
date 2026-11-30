@@ -1,0 +1,8 @@
+{
+  "installCommand": "echo skip install, static site",
+  "buildCommand": "sh build-edgeone.sh",
+  "outputDirectory": "./dist",
+  "redirects": [
+    { "source": "/blog", "destination": "/blog/", "statusCode": 301 }
+  ]
+}
