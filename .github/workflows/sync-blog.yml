@@ -1,11 +1,12 @@
 # blog 仓库更新后，让 EdgeOne 重新部署主站（主站构建时会拉取最新 blog 到 /blog/）。
-# EdgeOne 没有部署钩子，所以这里定时检查 blog 仓库的最新提交，
-# 有变化就更新 .blog-version 并提交，推送会触发 EdgeOne 自动部署。
+# 平时由本机 Hexo 的 scripts/sync-main-site.js 在 hexo deploy 后立即更新 .blog-version 并推送；
+# 这里的定时任务只做兜底：检查 blog 仓库的最新提交，有变化就更新 .blog-version 并提交，
+# 推送会触发 EdgeOne 自动部署。GitHub 的定时任务常常延迟甚至跳过，不能依赖它及时运行。
 name: Sync blog
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # 每 30 分钟检查一次（GitHub 可能延迟几分钟）
+    - cron: "17,47 * * * *"  # 兜底检查；避开整点，减少被 GitHub 延迟或跳过
   workflow_dispatch:          # 也可以在 Actions 页面手动运行
 
 permissions:
@@ -27,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           latest=$(gh api repos/c200108/blog/commits/main --jq .sha)
-          current=$(cat .blog-version 2>/dev/null || true)
+          current=$(tr -d '\r\n ' < .blog-version 2>/dev/null || true)
           echo "latest=$latest current=$current"
           if [ "$latest" != "$current" ]; then
             echo "$latest" > .blog-version
