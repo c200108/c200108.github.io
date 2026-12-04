@@ -192,7 +192,7 @@
                     rel="search" one-link-mark="yes">
                     <i class="iconfont icon-search"></i>
                 </a>
-                <a href="https://www.yuque.com/shenweiyan" class="btn rounded-circle kefu m-1" target="_blank" data-toggle="tooltip" data-placement="left" title="联系我们">
+                <a href="mailto:2547985435@qq.com" class="btn rounded-circle kefu m-1" data-toggle="tooltip" data-placement="left" title="联系我们">
                     <i class="mode-ico iconfont icon-qq"></i>
                 </a>
                 
@@ -203,9 +203,42 @@
                 </a>
                 
             </div>
-            <div class="footer-inner">
-                <div class="footer-text">本站内容源自互联网，如有内容侵犯了你的权益，请联系删除相关内容，联系邮箱：support@ru6.top <br/>© 2023 - 2026 By <a href="https://github.com/shenweiyan/WebStack-Hugo">WebStack-Hugo</a> | <a href="http://beian.miit.gov.cn/">鲁ICP备2023007826号-3</a><br/></div>
+            
+            <div class="footer-inner ru6-footer">
+                <div class="footer-text ru6-footer-note">本站内容源自互联网，如有内容侵犯了你的权益，请联系删除相关内容，联系邮箱：support@ru6.top</div>
+                <div class="ru6-footer-grid">
+                    <div class="ru6-footer-side ru6-footer-left">
+                        <span class="ru6-line">由 <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> 驱动</span>
+                        <span class="ru6-line">主题&nbsp;<a href="https://github.com/shenweiyan/WebStack-Hugo" target="_blank" rel="noopener">WebStack-Hugo</a></span>
+                    </div>
+                    <div class="ru6-footer-main">
+                        <div class="ru6-row"><a href="https://beian.miit.gov.cn/" target="_blank">鲁ICP备2023007826号-3</a> | <a href="https://icp.gov.moe/?keyword=20239003" target="_blank">萌ICP备20239003号</a></div>
+                        <div class="ru6-row">&copy; <span>2023</span> - 2026&nbsp;&nbsp;<i class="fas fa-heart ru6-beat"></i>&nbsp;&nbsp;<a href="/blog/">ARU</a></div>
+                    </div>
+                    <div class="ru6-footer-side ru6-footer-right"></div>
+                </div>
             </div>
+            
+            <style>
+                .ru6-footer{text-align:center;line-height:1.9;padding:0 52px}
+                @media (min-width:992px){.ru6-footer{padding:0 70px 0 0}}
+                .ru6-footer .ru6-footer-note{float:none;text-align:center;margin-bottom:.5rem}
+                .ru6-footer-grid{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+                .ru6-footer-side .ru6-line{margin:0 .4rem}
+                .ru6-footer a{color:inherit;white-space:nowrap}
+                .ru6-footer a:hover{color:#f1404b}
+                .ru6-beat{color:#f54545;display:inline-block;animation:ru6-beat .5s ease-in-out infinite alternate}
+                @keyframes ru6-beat{from{transform:scale(1)}to{transform:scale(1.25)}}
+                @media (min-width:992px){
+                    .ru6-footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+                    .ru6-footer-side .ru6-line{display:block;margin:0}
+                    .ru6-footer-left{text-align:left;order:0}
+                    .ru6-footer-main{order:1}
+                    .ru6-footer-right{text-align:right;order:2}
+                }
+                @media (max-width:991.98px){.ru6-footer-main{order:-1}}
+                @media (prefers-reduced-motion:reduce){.ru6-beat{animation:none}}
+            </style>
         </footer>
     </div>
 </div>
